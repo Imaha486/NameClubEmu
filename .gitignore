@@ -1,0 +1,11 @@
+build/
+vs/bin/
+vs/obj/
+vs/.vs/
+*.user
+roms/
+*.ic8
+*.bin
+*.log
+build-win/
+*.zip

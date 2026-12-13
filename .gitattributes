@@ -1,0 +1,10 @@
+# keep line endings as committed, mark binaries
+* text=auto
+*.sln       text eol=crlf
+*.vcxproj   text eol=crlf
+*.rc        text eol=crlf
+*.manifest  text eol=crlf
+*.sh        text eol=lf
+*.png       binary
+*.zip       binary
+*.exe       binary

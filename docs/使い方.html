@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintClubEmu2 v1.0.0 使い方</title>
+<style>
+  :root { --ink:#222; --sub:#666; --line:#e3dce6; --accent:#d0457a; --bg:#fff; --soft:#fbf6f9; --warn:#fff4e5; --warnline:#f0a640; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif; line-height:1.75; font-size:15px; }
+  header { background:linear-gradient(135deg,#f7d6e5,#e7e0fb); padding:28px 20px 22px; }
+  header .in, main { max-width:880px; margin:0 auto; }
+  h1 { margin:0; font-size:26px; letter-spacing:.02em; }
+  header p { margin:6px 0 0; color:#444; }
+  nav { max-width:880px; margin:14px auto 0; padding:0 20px; font-size:14px; }
+  nav a { display:inline-block; margin:0 10px 6px 0; color:var(--accent); text-decoration:none; }
+  main { padding:4px 20px 48px; }
+  h2 { margin:34px 0 10px; padding:4px 0 4px 12px; border-left:5px solid var(--accent); font-size:20px; }
+  h3 { margin:20px 0 6px; font-size:16px; }
+  p, li { margin:6px 0; }
+  ol, ul { padding-left:1.5em; }
+  .menu { display:inline-block; padding:0 6px; border:1px solid #cfc6d6; border-radius:4px; background:var(--soft); font-size:.92em; white-space:nowrap; }
+  kbd { display:inline-block; min-width:1.8em; padding:0 6px; border:1px solid #bbb; border-bottom-width:2px; border-radius:4px; background:#fafafa; font-family:inherit; font-size:.9em; text-align:center; }
+  code { font-family:Consolas,"MS Gothic",monospace; background:#f3f0f4; padding:1px 5px; border-radius:3px; font-size:.92em; }
+  pre { background:#f3f0f4; padding:10px 12px; border-radius:6px; overflow:auto; font-size:13px; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); white-space:nowrap; }
+  .warn { background:var(--warn); border:1px solid var(--warnline); border-radius:8px; padding:12px 16px; margin:16px 0; }
+  .warn strong { color:#a0520c; }
+  .note { color:var(--sub); font-size:.93em; }
+  footer { max-width:880px; margin:0 auto; padding:16px 20px 32px; color:var(--sub); font-size:13px; border-top:1px solid var(--line); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>PrintClubEmu2 v1.0.0 使い方</h1>
+  <p>アトラス「プリント倶楽部2」（セガ ST-V 版）専用エミュレータ ／ 作者 Imaha486 ／ MIT ライセンス</p>
+</div></header>
+
+<nav>
+  <a href="#rom">実機のROMが必要です</a>
+  <a href="#setup">最初の設定</a>
+  <a href="#games">対応ゲーム</a>
+  <a href="#shoot">撮影して印刷</a>
+  <a href="#film">デジタルフィルム</a>
+  <a href="#print">印刷（シール台紙）</a>
+  <a href="#keys">キー操作</a>
+  <a href="#etc">その他</a>
+</nav>
+
+<main>
+
+<h2 id="rom">実機のROMが必要です</h2>
+<div class="warn">
+  <p><strong>このエミュレータには、ゲームのプログラムやデータは入っていません。</strong>
+  動かすには、ご自身が持っている実機から吸い出した次の2つが必要です。</p>
+  <ul>
+    <li><b>ゲームのROM</b> … プリント倶楽部2 の ST-V カートリッジ（例：<code>prc297wi</code>）</li>
+    <li><b>ST-V の BIOS</b> … <code>epr-17740.ic8</code> など（<code>stvbios.zip</code> にまとめても可）</li>
+  </ul>
+  <p>実機ROMの吸い出し方法は、こちらの記事を参考にしてください：<br>
+  <a href="https://i486.mods.jp/ichild/stv">https://i486.mods.jp/ichild/stv</a></p>
+  <p class="note">記事のツールで吸い出したファイルは、名前を変えずにそのまま読み込めます。ROMの入手先についての質問にはお答えできません。</p>
+</div>
+
+<h2 id="setup">最初の設定</h2>
+<ol>
+  <li><code>PrintClubEmu2.exe</code> を起動します。書き込みできるフォルダに置いてください（設定や印刷画像を exe と同じ場所に保存します）。</li>
+  <li><span class="menu">ファイル</span> → <span class="menu">ROMフォルダを選択</span> で、ROMのある場所を選びます。次のどれでも構いません。
+    <ul>
+      <li>ZIPがまとめて入ったフォルダ（<code>prc297wi.zip</code>、<code>stvbios.zip</code> … のような他のエミュレータ用のROMセット）</li>
+      <li>1本分のファイルが入ったフォルダ（例 <code>roms\prc297wi</code>。隣の <code>roms\stvbios</code> も自動で探します）</li>
+    </ul>
+    ZIPを1つだけ選びたいときは <span class="menu">ROMのZIPファイルを選択</span> を使います。</li>
+  <li><span class="menu">ファイル</span> → <span class="menu">ゲームを選ぶ</span> に、見つかったゲームが並びます。選ぶとそのゲームで起動し直します（見つからないゲームと未対応のゲームは灰色）。</li>
+  <li>BIOS は ROM と同じ場所から自動で探します。別の場所にあるときだけ <span class="menu">BIOSファイルを選択（任意）</span> で指定してください。ROMを置き足したら <span class="menu">ROMを探し直す</span>。</li>
+</ol>
+<p>コイン（<kbd>5</kbd>）を入れると撮影モードで遊べます。デジタルフィルムを入れると「フィルムの写真を印刷するモード」になります。</p>
+
+<h2 id="games">対応ゲーム</h2>
+<p>プリント倶楽部2系の ST-V カートリッジ39種を登録しています。</p>
+<table>
+  <tr><th>動作確認済み</th><td>prc297wi（'97冬バージョン）、prc298sp（'98春バージョン）、pclub27s（Vol.7 Spring）</td></tr>
+  <tr><th>読み込み可（未検証）</th><td>上記以外の日本版26種。米国版3種（pclub2 / pclub2v3 / pclubpok）は米国版BIOS <code>epr-17952a.ic8</code> が必要</td></tr>
+  <tr><th>未対応</th><td>保護チップ 315-5838 付きの7種（pclove / pclove2 / pcpooh2 / pcpooh3 / pclubsc5 / pclubsc6 / pclubnbc）</td></tr>
+</table>
+<ul>
+  <li>ZIPの中は CRC で照合するので、中のファイル名が違っていても読めます。</li>
+  <li>prc297wia / pclub26wa は、親の <code>prc297wi.zip</code> / <code>pclub26w.zip</code> も一緒に置いてください。</li>
+  <li>ROMセットに工場出荷時の EEPROM イメージが入っていれば、最初の起動時にそれを使います。</li>
+  <li>日本語の入ったフォルダ名でも読めます。</li>
+</ul>
+
+<h2 id="shoot">撮影して印刷する</h2>
+<ol>
+  <li><span class="menu">カメラ</span> メニューで使うカメラを選びます（初期設定は最初に見つかったカメラ）。<span class="menu">カメラを使わない（テスト画像）</span> にするとテスト画像を撮影します。</li>
+  <li>コイン（<kbd>5</kbd>）を入れて、フレーム選択 → メッセージ選択 → 撮影と進みます。</li>
+  <li>撮影後「NOW PRINTING」になり、合成された画像が Windows のプリンターで印刷されます（<span class="menu">印刷</span> メニューで、印刷せずに PNG 保存だけにもできます）。</li>
+</ol>
+<ul>
+  <li>撮影した瞬間に映像が止まり、撮れた写真が表示されます。画角に入っているか確認して <kbd>Enter</kbd>（決定）で先へ。<kbd>BackSpace</kbd>（キャンセル）で撮り直しになり、映像が動き出します（実機と同じ）。</li>
+  <li>プレビューは鏡のように左右反転して表示され、印刷は正しい向きになります（実機と同じ）。カメラ映像は中央を 4:3 で切り出して使います。</li>
+  <li>カメラはコインを入れた時点で起動し、撮影が終わると自動で止まります。デモ画面の撮影シーンでも動きます。コインのあと5分撮影しなければ止まります。起動中（約1〜2秒）は黒い画面になります。</li>
+  <li>カメラの状態はタイトルバーの［カメラ:待機／起動中／動作中／エラー／テスト画像］で分かります。</li>
+</ul>
+<h3>カメラの画質調整</h3>
+<p><span class="menu">カメラ</span> → <span class="menu">画質調整...</span> で、映像を見ながら合わせられます（開いている間はゲームが止まります。閉じると設定を保存）。</p>
+<table>
+  <tr><th>キャプチャ解像度</th><td>カメラが持っている取り込みサイズから選ぶ（自動は 640×480 に近いもの）</td></tr>
+  <tr><th>ソフトで縮小</th><td>いったん QVGA（320×240）などに落としてから使う</td></tr>
+  <tr><th>明るさ・コントラスト・色の濃さ・赤／緑／青</th><td>露出とカラーバランス</td></tr>
+  <tr><th>アナログCCDカメラ風</th><td>画質の甘さ・ノイズ・色のにじみ・走査線で当時の質感に</td></tr>
+  <tr><th>上下反転</th><td>逆さまに映るカメラ用（<span class="menu">カメラ</span> → <span class="menu">上下反転</span> でも可）</td></tr>
+</table>
+
+<h2 id="film">デジタルフィルムの写真を印刷する</h2>
+<ol>
+  <li><span class="menu">ファイル</span> → <span class="menu">写真からデジタルフィルムを作る</span> で手持ちの画像を選びます（JPEG / PNG / BMP / GIF / TIFF など。複数選択可、最大200枚）。画像は中央を 4:3 で切り出して 320×240 にします。最後に「今すぐ入れますか？」で <span class="menu">はい</span>。</li>
+  <li>「お金を入れてね」でコイン（<kbd>5</kbd>）→「プリントしたい写真を選んでね」で写真を選んで決定（1ページ約20枚。多いときは「まだあるよ」で次のページへ）。</li>
+  <li>「デジタルフィルムを取りだしてね」と言われたら <span class="menu">ファイル</span> → <span class="menu">デジタルフィルムを抜く</span>。印刷が始まります。</li>
+</ol>
+<ul>
+  <li><span class="menu">デジタルフィルムを入れる</span>／<span class="menu">抜く</span> は、ゲームを止めずに抜き差しできます（実機のカードと同じ）。</li>
+  <li><span class="menu">デジタルフィルムの写真を書き出す</span> で、フィルムの写真を JPEG で取り出せます（本物の Digio のフィルムも可）。</li>
+  <li>印刷後の「もう1度同じものをプリントする？」は、<kbd>Enter</kbd> で YES、<kbd>BackSpace</kbd> で NO です（矢印キーでは選びません）。</li>
+  <li>印刷では、ゲーム自身が写真を少し拡大し、明るめに仕上げます（実機と同じ処理）。</li>
+</ul>
+
+<h2 id="print">印刷（シール台紙）</h2>
+<p>ゲームがビデオプリンタに「PRINT」を送ると、その画像を実機のビデオプリンタ（ソニー YP-1201 の寸法）と同じシール台紙にして、Windows のプリンターで印刷します。設定は <span class="menu">印刷</span> メニューで行います。</p>
+<table>
+  <tr><th>Windowsのプリンターで印刷する</th><td>外すと紙を使いません</td></tr>
+  <tr><th>印刷画像をPNGでも保存する</th><td>exe と同じ場所の <code>prints</code> フォルダに台紙の画像（300dpi）を保存</td></tr>
+  <tr><th>シール台紙に分割して印刷する</th><td>外すと1枚の写真として用紙いっぱいに印刷</td></tr>
+  <tr><th>分割数</th><td>1 / 2（上下・左右）/ 4 / 16分割</td></tr>
+  <tr><th>写真の入れ方</th><td>縦横比を保って並べる（既定）/ 切り抜いて埋める / 全体を入れる / セルに合わせて伸縮</td></tr>
+  <tr><th>写真の縦横比</th><td>4:3 そのまま / 97% / 95%（既定）/ 92% / 90%。プリント倶楽部の写真は痩せて見えるよう少し縦長でした（数字は 4:3 に対する横幅）</td></tr>
+  <tr><th>カット位置の枠線を入れる</th><td>ラベル台紙との位置合わせ確認用</td></tr>
+  <tr><th>余白と印刷位置の調整</th><td>上下左右の余白・写真の間隔と、プリンターのずれを直す「印刷位置の補正」（mm）</td></tr>
+  <tr><th>用紙</th><td>既定は「はがき（縦に給紙・台紙をこちらで回転）」。はがきは普通の向きでセット</td></tr>
+  <tr><th>印刷の向き</th><td>自動 / 0 / 90 / 180 / 270 度</td></tr>
+  <tr><th>プリンター</th><td>通常使うプリンター、または一覧から選ぶ</td></tr>
+  <tr><th>現在の画面を印刷</th><td>いま表示している画面をそのまま印刷</td></tr>
+</table>
+<p class="note">印刷はゲームとは別の処理で行うので、印刷中もゲームは止まりません。</p>
+
+<h2 id="keys">キー操作</h2>
+<table>
+  <tr><th><kbd>5</kbd> / テンキー5</th><td>コイン</td></tr>
+  <tr><th><kbd>1</kbd> / テンキー1</th><td>スタート</td></tr>
+  <tr><th><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></th><td>選択</td></tr>
+  <tr><th><kbd>Enter</kbd></th><td>決定（OK）</td></tr>
+  <tr><th><kbd>BackSpace</kbd></th><td>キャンセル</td></tr>
+  <tr><th><kbd>F1</kbd> / <kbd>F2</kbd> / <kbd>F3</kbd></th><td>サービス / テスト / リセット</td></tr>
+  <tr><th><kbd>Pause</kbd></th><td>一時停止</td></tr>
+  <tr><th><kbd>Tab</kbd>（押している間）</th><td>ノーウェイト（早送り、音なし）</td></tr>
+</table>
+
+<h2 id="etc">その他</h2>
+<h3>音</h3>
+<p>起動すると音が出ます。<span class="menu">表示</span> → <span class="menu">音を出す</span> で消せます。音が出ている間は、サウンドカードの再生速度に合わせてゲームが進みます。</p>
+<h3>省電力</h3>
+<p>初期設定では、処理の遅れを防ぐためフレームの合間もCPUを休ませずに待ちます。CPU使用率を下げたいときは <span class="menu">表示</span> → <span class="menu">省電力</span> をオンにしてください。</p>
+<h3>速度表示</h3>
+<p>タイトルバーに「○○fps（1フレーム ○.○ms: CPU / VDP2 / VDP1 / 音 / 表示）」と出ます。1フレームが 16.7ms を超えると処理が追いつかず、音が途切れます。<span class="menu">ヘルプ</span> → <span class="menu">速度を測る</span> で、画面・音なしの処理速度も測れます。</p>
+<h3>保存されるファイル（exe と同じ場所）</h3>
+<table>
+  <tr><th><code>PrintClubEmu2.ini</code></th><td>設定</td></tr>
+  <tr><th><code>nvram\&lt;ゲーム名&gt;.eeprom</code></th><td>ゲームの設定（EEPROM）</td></tr>
+  <tr><th><code>prints\</code></th><td>印刷した画像の PNG</td></tr>
+  <tr><th><code>films\</code></th><td>作ったデジタルフィルム（初期値の保存先）。フィルムは抜いたときと終了時に元のファイルへ書き戻します</td></tr>
+</table>
+<p>バージョンはタイトルバーと <span class="menu">ヘルプ</span> → <span class="menu">PrintClubEmu2について</span> に表示されます。</p>
+
+</main>
+<footer>
+  PrintClubEmu2 v1.0.0 — Copyright (c) 2026 Imaha486 — MIT License（同梱の LICENSE を参照）<br>
+  「プリント倶楽部」はアトラス／セガの製品です。本ソフトはそれらの会社とは関係ありません。
+</footer>
+</body>
+</html>

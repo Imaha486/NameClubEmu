@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{3A7C5E91-4B2D-4F60-8E13-5C9A1D2B7F64}</ProjectGuid>
+    <RootNamespace>NameClubEmu</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <GenerateManifest>false</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>NAMECLUB;_CRT_SECURE_NO_WARNINGS;_DEBUG;_WINDOWS;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>comdlg32.lib;gdi32.lib;user32.lib;ole32.lib;shell32.lib;winmm.lib;winspool.lib;mfplat.lib;mfreadwrite.lib;mf.lib;mfuuid.lib;windowscodecs.lib;comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NAMECLUB;_CRT_SECURE_NO_WARNINGS;NDEBUG;_WINDOWS;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>..\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>comdlg32.lib;gdi32.lib;user32.lib;ole32.lib;shell32.lib;winmm.lib;winspool.lib;mfplat.lib;mfreadwrite.lib;mf.lib;mfuuid.lib;windowscodecs.lib;comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableDpiAwareness>false</EnableDpiAwareness>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\core\sh2.cpp" />
+    <ClCompile Include="..\src\core\m68k.cpp" />
+    <ClCompile Include="..\src\stv\stv.cpp" />
+    <ClCompile Include="..\src\stv\gamelist.cpp" />
+    <ClCompile Include="..\src\stv\romset.cpp" />
+    <ClCompile Include="..\src\util\fileio.cpp" />
+    <ClCompile Include="..\src\util\zip.cpp" />
+    <ClCompile Include="..\src\stv\scsp.cpp" />
+    <ClCompile Include="..\src\stv\vdp2.cpp" />
+    <ClCompile Include="..\src\stv\vdp2async.cpp" />
+    <ClCompile Include="..\src\stv\vdp1.cpp" />
+    <ClCompile Include="..\src\stv\eeprom93c46.cpp" />
+    <ClCompile Include="..\src\pc2\pc2board.cpp" />
+    <ClCompile Include="..\src\pc2\smartmedia.cpp" />
+    <ClCompile Include="..\src\pc2\sj1.cpp" />
+    <ClCompile Include="..\src\pc2\sheet.cpp" />
+    <ClCompile Include="..\src\pc2\camera_look.cpp" />
+    <ClCompile Include="..\src\nc\ncboard.cpp" />
+    <ClCompile Include="..\src\stv\comp5838.cpp" />
+    <ClCompile Include="..\src\gui\main_win32.cpp" />
+    <ClCompile Include="..\src\gui\webcam.cpp" />
+    <ClCompile Include="..\src\gui\picture.cpp" />
+    <ClCompile Include="..\src\gui\printer_win32.cpp" />
+    <ClCompile Include="..\src\gui\dialogs_win32.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\src\version.h" />
+    <ClInclude Include="..\src\core\sh2.h" />
+    <ClInclude Include="..\src\core\m68k.h" />
+    <ClInclude Include="..\src\stv\stv.h" />
+    <ClInclude Include="..\src\stv\scsp.h" />
+    <ClInclude Include="..\src\stv\vdp2.h" />
+    <ClInclude Include="..\src\stv\vdp2async.h" />
+    <ClInclude Include="..\src\stv\vdp1.h" />
+    <ClInclude Include="..\src\util\png.h" />
+    <ClInclude Include="..\src\stv\eeprom93c46.h" />
+    <ClInclude Include="..\src\stv\gamelist.h" />
+    <ClInclude Include="..\src\stv\romset.h" />
+    <ClInclude Include="..\src\util\fileio.h" />
+    <ClInclude Include="..\src\util\zip.h" />
+    <ClInclude Include="..\src\util\winperf.h" />
+    <ClInclude Include="..\src\gui\webcam.h" />
+    <ClInclude Include="..\src\gui\picture.h" />
+    <ClInclude Include="..\src\gui\printer_win32.h" />
+    <ClInclude Include="..\src\gui\dialogs_win32.h" />
+    <ClInclude Include="..\src\pc2\pc2board.h" />
+    <ClInclude Include="..\src\pc2\smartmedia.h" />
+    <ClInclude Include="..\src\pc2\sj1.h" />
+    <ClInclude Include="..\src\pc2\sheet.h" />
+    <ClInclude Include="..\src\pc2\camera_look.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\src\gui\NameClubEmu.rc" />
+    <None Include="..\src\gui\NameClubEmu.manifest" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

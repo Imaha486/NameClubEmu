@@ -1,0 +1,52 @@
+# Builds the Windows executables on every push / pull request.
+# Pushing a tag such as v1.0.0 also attaches PrintClubEmu2_<tag>_win64.zip
+# (PrintClubEmu2.exe + 使い方.html + LICENSE) to a GitHub release.
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = if ($env:GITHUB_REF_TYPE -eq 'tag') { "PrintClubEmu2_$($env:GITHUB_REF_NAME)_win64" } else { "PrintClubEmu2_win64" }
+          New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
+          Copy-Item build/Release/PrintClubEmu2.exe "dist/$name/"
+          Copy-Item docs/使い方.html "dist/$name/"
+          Copy-Item LICENSE "dist/$name/"
+          "PKG=$name" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PKG }}
+          path: dist/${{ env.PKG }}
+
+      - name: Zip for release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: Compress-Archive -Path "dist/${{ env.PKG }}" -DestinationPath "${{ env.PKG }}.zip"
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.PKG }}.zip

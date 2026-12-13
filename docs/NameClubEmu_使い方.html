@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NameClubEmu v0.3.2（試作版）の使い方</title>
+<style>
+body{font-family:"Yu Gothic UI","Meiryo",sans-serif;line-height:1.75;max-width:820px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:1.5em;border-bottom:3px solid #e0569b;padding-bottom:6px}
+h2{font-size:1.15em;margin-top:1.8em;border-left:6px solid #f29a2e;padding-left:10px}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #bbb;padding:4px 10px;text-align:left}
+th{background:#f6f0f4}.warn{background:#fff6d8;border:1px solid #e2c044;padding:10px 14px;border-radius:6px}
+code{background:#f1f1f1;padding:1px 5px;border-radius:3px}
+</style></head><body>
+<h1>NameClubEmu v0.3.2（試作版）の使い方</h1>
+<p>セガの名刺作成機「ネーム倶楽部 Ver.2」（ST-V 基板）を Windows で動かすためのエミュレータです。
+PrintClubEmu2 と同じ中身（MAME のコードは使わず、MIT ライセンスで一から書いたもの）に、ネーム倶楽部用の部分を足しています。</p>
+
+<div class="warn"><b>試作版です。</b>
+ゲームは最後（「できあがり」）まで進み、絵柄と文字の入った名刺の画像ができます。<br>
+ただし、この版は Windows の実機での動作確認ができていません（作成環境に Windows が無いため）。起動しない・操作できないなどがあれば教えてください。</div>
+
+<h2>用意するもの</h2>
+<ul>
+<li>ネーム倶楽部 Ver.2 の ROM（<code>nclubv2.zip</code>、または <code>nclubv2.ic22</code>・<code>ic24</code>・<code>ic26</code>・<code>ic28</code> の4つを入れたフォルダ）</li>
+<li>ST-V の BIOS（<code>epr-17740.ic8</code> か <code>stvbios.zip</code>）。ROM と同じフォルダに置きます</li>
+</ul>
+<p>どちらも、ご自身の実機から吸い出したものを使ってください。ROM と BIOS はこの配布物には入っていません。</p>
+
+<h2>始め方</h2>
+<ol>
+<li><code>NameClubEmu.exe</code> を起動します</li>
+<li>［ファイル］→［ROMフォルダを選択］で、ROM と BIOS を置いたフォルダを選びます（ZIP 1つなら［ROMのZIPファイルを選択］）</li>
+<li>タイトル画面が出たら <b>5</b> キーでお金を入れます</li>
+<li>マウスを画面の上で動かすと、手の形のカーソル（タッチペン）がついてきます。左クリックで押します</li>
+<li>デザイン（24種類）を選んで［決定］、名前・TEL・メッセージを入れて、最後に［Print］を押します</li>
+<li>印刷が始まると、名刺1枚分の画像が exe と同じ場所の <code>prints</code> フォルダに PNG で保存されます。星が6つ減ると「できあがり」です（1枚あたり約15秒）</li>
+</ol>
+
+<h2>操作</h2>
+<table>
+<tr><th>操作</th><th>はたらき</th></tr>
+<tr><td>マウス／左クリック</td><td>タッチペン／ペンで押す</td></tr>
+<tr><td>5（テンキー5）</td><td>コイン</td></tr>
+<tr><td>← ↑ → ↓</td><td>レバー</td></tr>
+<tr><td>Enter／BackSpace</td><td>決定／キャンセル</td></tr>
+<tr><td>F1／F2／F3</td><td>サービス／テスト／リセット</td></tr>
+<tr><td>Pause</td><td>一時停止</td></tr>
+<tr><td>Tab（押している間）</td><td>ノーウェイト（早送り）。音は止まります。印刷の待ち時間を飛ばすときに</td></tr>
+</table>
+<p>テストモード（F2）の「PEN TEST」で、ペンの位置とスイッチを確かめられます。</p>
+
+<h2>印刷について</h2>
+<p>名刺は1枚 91×55mm です。［印刷］→［名刺の並べ方］で選びます。</p>
+<table>
+<tr><th>並べ方</th><th>内容</th></tr>
+<tr><td>6枚</td><td>2列×3段。実機が出す枚数と同じです（既定）。A4 の中央に印刷します</td></tr>
+<tr><td>1枚</td><td>名刺1枚だけ。用紙の中央に印刷します。名刺サイズの用紙を使うときは［用紙］で「並べた名刺と同じサイズの用紙」を選びます</td></tr>
+<tr><td>A4 名刺用紙 10面</td><td>市販の名刺用紙（2列×5段、左右の余白 14mm、上下 11mm）に合わせます</td></tr>
+</table>
+<ul>
+<li>既定では紙には印刷せず、並べた状態の画像を PNG で保存するだけです。紙に出すときは［印刷］→［Windowsのプリンターで印刷する］にチェックを入れてください</li>
+<li>［カット位置の枠線を入れる］で、切る位置に細い線が入ります（普通紙に印刷して切るとき用）</li>
+<li>用紙の余白が違う製品や、印刷がずれるときは［余白と印刷位置の調整］で mm 単位で合わせられます</li>
+<li>名刺の画像は縦横比を変えずに 91×55mm の枠に入れています（左右に2mmほど白い余白ができます）。実機の名刺の寸法が分からないため、ここは推定です</li>
+</ul>
+
+<h2>設定の保存先</h2>
+<p>設定は <code>NameClubEmu.ini</code>、基板の設定（EEPROM）は <code>nvram\nclubv2.eeprom</code> に保存されます（どちらも exe と同じ場所）。</p>
+
+<h2>ライセンス</h2>
+<p>MIT License（<code>LICENSE</code> を参照）。Copyright (c) 2026 Imaha486</p>
+</body></html>
